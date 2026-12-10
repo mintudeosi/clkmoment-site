@@ -76,6 +76,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .notif i{width:28px;height:28px;border-radius:8px;background:var(--hot);display:block}
 .count{font:800 52px Outfit,sans-serif;color:var(--amber)}
 .mini{display:grid;grid-template-columns:repeat(2,44px);grid-auto-rows:33px;gap:5px}.mini span{border-radius:5px}
+.story{max-width:760px}.story p{font-size:clamp(17px,1.6vw,20px);line-height:1.6;margin:0 0 14px}.story .sig{opacity:.7;font-size:15px}
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .quote{font:800 clamp(26px,3.4vw,38px)/1.15 Outfit,sans-serif;color:var(--purple)}
 :root[data-theme=dark] .quote{color:#c9a7ff}
@@ -221,9 +222,16 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
   </div>
 </div></section>
 
+<section class="band" id="story"><div class="wrap story">
+  <h2>Why I'm building this</h2>
+  <p>My kids are in high school, work is hectic, and some months I don't take a single photo. Not because I don't care. There's just no occasion that pulls me in.</p>
+  <p>I don't want another app nagging me to capture more. I want to stay part of the journeys that matter: my kids' school and college events, my cousins' weddings, birthdays across the family. Someone sets the moment, everyone shows up for a minute, and nobody quietly falls behind.</p>
+  <p class="sig">— The founder of ClkMoment</p>
+</div></section>
+
 <section class="band"><div class="wrap">
   <h2>The penalty tiles</h2>
-  <p class="lead">Miss the moment and one of these takes your place in the collage. They're all named after meeting excuses.</p>
+  <p class="lead">Miss the moment and one of these takes your place in the collage. They're all named after meeting excuses. For family occasions, a gentler "we missed you" version is on the way.</p>
   <div class="tiles" id="tiles"></div>
 </div></section>
 
@@ -242,6 +250,7 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
     <div class="box"><h3>Not yet</h3><ul>
       <li>iPhone: TestFlight beta is in preparation</li>
       <li>Public store listings: the Android beta is invite-only for now</li>
+      <li>Occasion moments (Christmas, New Year, birthdays) with festive collage styles: in progress</li>
       <li>Home-screen widget, weekly recaps and streaks</li>
       <li>A business model: that's one of the things we'll decide together</li>
     </ul></div>
