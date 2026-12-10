@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClkMoment private preview</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ClkMoment schedules group photo moments like meetings. Everyone snaps at once, the app makes the collage, no-shows get memed. Private preview.">
+<meta property="og:title" content="ClkMoment private preview">
+<meta property="og:description" content="You wouldn't miss a Teams call. Don't miss this. Join the pilot.">
+<meta property="og:image" content="https://mintudeosi.github.io/clkmoment-site/thumb.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, cheeky invitation to friends, private preview
+   IDEA a meeting invite for real life: Outlook's reminder card, turned toward family and friends
+   PICTURE a phone showing the "moment started" reminder beside the collage it produces, one tile a penalty
+   COLOUR the app's own: deep purple ground, amber call to action, hot orange for urgency, white text bands
+   TYPE Outfit 800 for display (the app's chunky wordmark), Inter for text
+   LAYOUT laptop: title and actions over a wide picture band; 720px: same, smaller; phone: title, picture, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120626);--ink:light-dark(#1d1133,#f3eefe);--soft:light-dark(#5b5070,#b9aed0);--panel:light-dark(#f5f0ff,#1d0f38);--line:light-dark(#e3d9f5,#34235a);--deep:#1a0535;--purple:#5c2d91;--amber:#f5a30b;--hot:#ff6b2b;--rose:#e11d48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--amber),var(--hot) 60%,var(--rose));color:#fff}
+.btn.ghost{border-color:currentColor;background:none;color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font:800 22px Outfit,sans-serif;text-decoration:none;color:#fff}.logo b{color:var(--amber)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+.hero{background:var(--deep);color:#fff}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .lead{color:#d7cbef;font-size:19px}
+.pill{display:inline-block;background:#ffffff1f;color:#ffd58a;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:16px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,4vw,48px);align-items:center;background:radial-gradient(circle at 30% 40%,#3b1670,transparent 60%),#22093f;border-radius:28px;padding:clamp(18px,3vw,40px)}
+.phone{width:min(100%,290px);margin-inline:auto;aspect-ratio:9/18;border-radius:38px;background:#0b0216;padding:10px;box-shadow:0 0 0 2px #3b2a55,0 30px 60px #0008}
+.screen{height:100%;border-radius:30px;background:linear-gradient(170deg,#4a1c86,#1a0535 70%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 16px 18px;gap:10px;overflow:hidden}
+.sb{width:100%;display:flex;justify-content:space-between;font-size:12px;opacity:.8}
+.badge{background:var(--hot);border-radius:999px;font-size:12px;font-weight:600;padding:3px 10px;margin-top:8px}
+.cam{width:64px;height:64px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #ff6b2b22}}
+.gname{font:800 26px/1.05 Outfit,sans-serif}
+.small{font-size:13px;opacity:.8}
+.timer{font:800 34px Outfit,sans-serif;color:var(--amber);font-variant-numeric:tabular-nums}
+.join{width:100%;background:var(--amber);color:#1a0535;border-radius:14px;padding:12px;font-weight:600;margin-top:auto}
+.dis{font-size:13px;opacity:.7}
+.collage{background:#f5f5f8;border-radius:18px;padding:12px;box-shadow:0 24px 50px #0007;transform:rotate(1.5deg)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph{aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative}
+.ph svg{width:100%;height:100%;display:block}
+.wm{position:absolute;left:6px;right:6px;bottom:5px;display:flex;justify-content:space-between;font-size:11px;color:#fff;text-shadow:0 1px 2px #000a}
+.pen{display:flex;flex-direction:column;color:#fff;font-family:Outfit,sans-serif}
+.pen .bn{background:#0006;padding:6px 8px;font:600 10px Inter,sans-serif;display:flex;justify-content:space-between}
+.pen .tx{flex:1;display:grid;place-content:center;text-align:center;padding:4px}
+.pen .tx b{font-size:clamp(13px,1.6vw,18px);line-height:1.05}.pen .tx span{font:500 11px Inter,sans-serif;opacity:.9}
+.cap{display:flex;justify-content:space-between;color:#1d1133;font-size:13px;margin-top:10px;font-weight:600}
+.note{font-size:13px;color:#b9aed0;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.step{background:var(--panel);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.art{height:120px;border-radius:14px;background:var(--deep);color:#fff;display:grid;place-items:center;padding:12px;font-size:13px}
+.inv{background:#fff;color:#1d1133;border-radius:10px;width:100%;padding:10px 12px;border-left:6px solid var(--purple)}
+.inv b{display:block;font-size:15px}
+.notif{background:#ffffffee;color:#1d1133;border-radius:12px;width:100%;padding:10px 12px;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;text-align:left}
+.notif i{width:28px;height:28px;border-radius:8px;background:var(--hot);display:block}
+.count{font:800 52px Outfit,sans-serif;color:var(--amber)}
+.mini{display:grid;grid-template-columns:repeat(2,44px);grid-auto-rows:33px;gap:5px}.mini span{border-radius:5px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.quote{font:800 clamp(26px,3.4vw,38px)/1.15 Outfit,sans-serif;color:var(--purple)}
+:root[data-theme=dark] .quote{color:#c9a7ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .quote{color:#c9a7ff}}
+.diff{display:grid;gap:14px}
+.diff div{border-top:2px solid var(--line);padding-top:12px}
+.for{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.for span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.tile{aspect-ratio:4/3;border-radius:14px}
+.statusg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.box{background:var(--panel);border-radius:20px;padding:22px}
+.box ul{margin:8px 0 0;padding-left:20px}.box li{margin-bottom:6px}
+.pilot{background:var(--deep);color:#fff}
+.pilot .lead{color:#d7cbef}
+.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin-top:18px}
+.facts b{color:var(--amber);font-family:Outfit,sans-serif;font-size:22px;white-space:nowrap}
+form{background:#ffffff10;border:1px solid #ffffff26;border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid #ffffff40;background:#120626;color:#fff;width:100%}
+textarea{min-height:96px;resize:vertical}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:8px;background:#ffffff14;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+.choices input{width:18px;height:18px;padding:0;accent-color:var(--amber)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#msg{min-height:24px;font-size:15px;color:#ffd58a}
+.fine{font-size:13px;color:#b9aed0}
+#owner{margin-top:24px;display:none}
+#owner table{width:100%;border-collapse:collapse;font-size:14px;color:#fff}
+#owner th,#owner td{text-align:left;padding:8px;border-bottom:1px solid #ffffff26;vertical-align:top}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq summary{font:600 18px Outfit,sans-serif;cursor:pointer;min-height:28px}
+.faq details p{margin-top:10px;color:var(--soft)}
+.end{text-align:center}.end p{margin-inline:auto}
+footer{background:var(--deep);color:#b9aed0;font-size:14px;padding:24px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.steps,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .top,.why,.pgrid,.statusg{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,250px)}.collage{transform:none}}
+@media(prefers-reduced-motion:reduce){.cam{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Clk<b>Moment</b></a>
+  <div class="links"><a href="#how">How it works</a><a href="#why">Why</a><a href="#today">Where it stands</a><a href="#faq">FAQ</a></div>
+  <a class="btn primary" href="#pilot">Join the pilot</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <span class="pill">Private preview for friends</span>
+      <h1>You wouldn't miss a Teams call. Don't miss this.</h1>
+    </div>
+    <div>
+      <p class="lead">ClkMoment schedules time with the people you love like a meeting. When the moment starts, everyone snaps a photo wherever they are, and the app turns them into one collage. Miss it, and you get memed in the collage forever.</p>
+      <div class="acts"><a class="btn primary" href="#pilot">Join the pilot</a><a class="btn ghost" href="#how">See how it works</a></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone" aria-label="Phone showing a moment reminder"><div class="screen">
+      <div class="sb"><span>7:00</span><span>5G</span></div>
+      <span class="badge">MOMENT STARTED</span>
+      <div class="cam"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+      <div class="gname">Sunday Dinner Crew</div>
+      <div class="small">Everyone captures within</div>
+      <div class="timer" id="tm">4:59</div>
+      <div class="small">5 minute capture window</div>
+      <div class="join">Join Moment</div>
+      <div class="dis">Dismiss</div>
+    </div></div>
+    <div>
+      <div class="collage" id="hero-collage"></div>
+      <p class="note">Illustration of the app's reminder and a finished collage. Three people showed up; one was "in another meeting".</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead">Four steps, borrowed from the meeting habits we already have.</p>
+  <div class="steps">
+    <div class="step"><div class="art"><div class="inv"><b>Sunday dinner</b>Every Sunday, 7:00 pm · 5 min window · 4 people</div></div><h3>1. Schedule</h3><p>Create a moment for your group, once or recurring, like a calendar invite. Groups of 2 to 8.</p></div>
+    <div class="step"><div class="art"><div class="notif"><i></i><div><b>Moment in 15 min</b><br>Sunday Dinner Crew</div></div></div><h3>2. Get reminded</h3><p>Reminders before it starts, then a full-screen alert, like a meeting popping up.</p></div>
+    <div class="step"><div class="art"><span class="count">3·2·1</span></div><h3>3. Everyone snaps</h3><p>Each person takes a photo within the window (1, 5 or 10 minutes), wherever they are.</p></div>
+    <div class="step"><div class="art"><div class="mini" id="mini"></div></div><h3>4. Get the collage</h3><p>The app builds one collage of the whole group, with a funny penalty tile for anyone who missed it.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="why" style="background:var(--panel)"><div class="wrap why">
+  <div>
+    <h2>Why it should exist</h2>
+    <p class="quote">People are more disciplined about a work meeting with strangers than about a moment with the people they love.</p>
+    <p class="lead" style="margin-top:16px">Calendars, reminders and the fear of being the no-show get us to meetings on time. ClkMoment points that same habit at birthdays, family dinners and friends who live far apart.</p>
+    <div class="for"><span>Friend groups</span><span>Long-distance families</span><span>Couples</span><span>Remote teams</span><span>Weddings and events</span></div>
+  </div>
+  <div class="diff">
+    <div><h3>A ritual, not a feed</h3><p>Moments are scheduled and recurring, so the group comes back on purpose instead of scrolling.</p></div>
+    <div><h3>Show up or get memed</h3><p>No-shows don't disappear: their penalty tile stays in the collage. It's a gentle, funny reason to be there.</p></div>
+    <div><h3>One keepsake per moment</h3><p>Everyone's photo from the same minute, in one collage worth sharing and keeping.</p></div>
+    <div><h3>Honest about the risk</h3><p>Apps that sync photos have been tried before and didn't stick. Whether a ritual and humor change that is exactly what the pilot will test.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The penalty tiles</h2>
+  <p class="lead">Miss the moment and one of these takes your place in the collage. They're all named after meeting excuses.</p>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="band" id="today" style="background:var(--panel)"><div class="wrap">
+  <h2>Where it stands today</h2>
+  <p class="lead">This isn't a slide deck: there's a working app.</p>
+  <div class="statusg">
+    <div class="box"><h3>Working now (Android beta)</h3><ul>
+      <li>Accounts with email verification and fingerprint login</li>
+      <li>Groups of 2 to 8, joined with an invite code</li>
+      <li>Instant or scheduled moments, recurring, with reminders and a calendar</li>
+      <li>16 collage designs and 8 penalty tiles</li>
+      <li>A feed of your groups' collages, likes and sharing</li>
+      <li>Cloud backend with push notifications across phones</li>
+    </ul></div>
+    <div class="box"><h3>Not yet</h3><ul>
+      <li>iPhone version (Android only for the pilot)</li>
+      <li>Play Store listing: pilot testers get a private invite link</li>
+      <li>Home-screen widget, weekly recaps and streaks</li>
+      <li>A business model: that's one of the things we'll decide together</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="pilot band" id="pilot"><div class="wrap pgrid">
+  <div>
+    <h2>Join the pilot</h2>
+    <p class="lead">Before building anything more, we want to know if real groups keep showing up. Try it with your people, or just tell us what you think, including if you'd shoot it down.</p>
+    <div class="facts">
+      <b>5–10</b><span>groups of 3 to 8 people</span>
+      <b>4 weeks</b><span>at least 2 moments a week</span>
+      <b>Free</b><span>private invite through Google Play's testing program</span>
+      <b>2 chats</b><span>a short check-in after week 1 and week 4</span>
+    </div>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label for="nm">Your name<input id="nm" name="nm" autocomplete="name" required></label>
+        <label for="em">Email for the invite<input id="em" name="em" type="email" autocomplete="email" required></label>
+      </div>
+      <div><div style="font-weight:500;font-size:15px;margin-bottom:6px">I'd like to</div>
+        <div class="choices">
+          <label><input type="checkbox" name="role" value="test"> test it with my group</label>
+          <label><input type="checkbox" name="role" value="build"> help build it</label>
+          <label><input type="checkbox" name="role" value="feedback"> just share my thoughts</label>
+        </div></div>
+      <div class="two">
+        <label for="phone">My phone<select id="phone"><option value="">Choose</option><option>Android</option><option>iPhone</option><option>Both in my group</option></select></label>
+        <label for="grp">My group would be<select id="grp"><option value="">Choose</option><option>Friends</option><option>Family</option><option>Couple</option><option>Work team</option><option>Sports or club</option><option>Event</option><option>Not sure yet</option></select></label>
+      </div>
+      <label for="th">Your honest first reaction (optional)<textarea id="th" placeholder="What excites you, what would stop you using it, what you'd change"></textarea></label>
+      <button class="btn primary" type="submit" id="sb">Count me in</button>
+      <div id="msg" role="status"></div>
+      <p class="fine">Only the ClkMoment team can read your answers. The email is used for the Google Play invite and pilot updates, nothing else.</p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap" style="max-width:860px">
+  <h2>FAQ</h2>
+  <details><summary>Is this public?</summary><p>No. This page and the pilot are private, for people who were sent the link. The app isn't listed in any app store yet.</p></details>
+  <details><summary>Do we need to be in the same place?</summary><p>No, that's the point. Everyone snaps wherever they are during the same window, and the collage brings the group together.</p></details>
+  <details><summary>What if I'm busy when a moment starts?</summary><p>You get a window of 1, 5 or 10 minutes, set by whoever schedules it. Miss it and a penalty tile stands in for you, which is half the fun.</p></details>
+  <details><summary>Which phones work?</summary><p>Android for now. An iPhone version depends on how the pilot goes; tell us in the form if your group needs it.</p></details>
+  <details><summary>How do I install it?</summary><p>After you sign up, you'll get an email invite to Google Play's private testing. You install from that link like any app, and updates arrive automatically.</p></details>
+  <details><summary>Who can see my photos?</summary><p>Collages show up only in your group's feed in the app. Photos are stored on Google's Firebase cloud. You can share a collage outside the app if you choose to.</p></details>
+  <details><summary>Does it cost anything?</summary><p>No. The pilot is free. How it might make money later (premium features, event packs, team plans) is an open question we want your views on.</p></details>
+  <details><summary>How is this different from BeReal, Locket or Instagram?</summary><p>Those share photos one person at a time. ClkMoment is about the group: a scheduled moment, everyone at once, one collage, and a visible cost to not showing up.</p></details>
+  <details><summary>I'd like to help build it. What's needed?</summary><p>Design and user experience, marketing and growth, an iPhone version, and partnerships with event planners and teams. Tick "help build it" in the form and say what you'd enjoy.</p></details>
+</div></section>
+
+<section class="band end" style="background:var(--panel)"><div class="wrap">
+  <h2>Shoot it down or help build it</h2>
+  <p class="lead">Both are useful. The worst outcome is a polite nod, so tell us what you really think.</p>
+  <a class="btn primary" href="#pilot">Join the pilot</a>
+</div></section>
+
+<footer><div class="wrap"><span>ClkMoment · Click @ Moment, Together</span><span>Private preview, December 2026</span></div></footer>
+
+<script>
+{
+const T=[["Snoozed!","Declined this moment","#2b2d7c"],["No-Show!","Missed the invite","#f26b1d"],["Time's Up!","Meeting ended without you","#c8102e"],["Ghost Mode","Left on read","#0f8b8d"],["Oops!","Forgot to click?","#0c9a5b"],["In Another Meeting","Meeting? Really?!","#1f4fd1"],["Calendar Fail","Should have set a reminder","#b0157c"],["Running Late!","Story of your life","#d49a00"]];
+const pen=(t,big,x='')=>`<div class="ph pen" style="background:${t[2]};${x}"><div class="bn"><span>MISSED MOMENT</span><span>ClkMoment</span></div><div class="tx"><b style="${big?'font-size:clamp(18px,2.2vw,26px)':''}">${t[0].toUpperCase()}</b><span>${t[1]}</span></div></div>`;
+document.getElementById('tiles').innerHTML=T.map(t=>`<div class="tile">${pen(t,true,'height:100%;border-radius:14px')}</div>`).join('');
+const scenes=[
+ '<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset="1" stop-color="#c8553d"/></linearGradient></defs><rect width="120" height="90" fill="url(#a)"/><ellipse cx="60" cy="62" rx="34" ry="14" fill="#fff"/><ellipse cx="60" cy="60" rx="22" ry="8" fill="#e9c46a"/><circle cx="52" cy="58" r="4" fill="#2a9d8f"/><circle cx="66" cy="60" r="3" fill="#e76f51"/><rect x="96" y="30" width="6" height="34" rx="2" fill="#fff8"/></svg>',
+ '<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset="1" stop-color="#6a4c93"/></linearGradient></defs><rect width="120" height="90" fill="url(#b)"/><circle cx="60" cy="52" r="14" fill="#ffd166"/><path d="M0 62 Q30 50 60 62 T120 60 V90 H0Z" fill="#3d2c6b"/><path d="M0 72 Q40 64 80 74 T120 72 V90 H0Z" fill="#241a45"/></svg>',
+ '<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" fill="#8ecae6"/><rect y="58" width="120" height="32" fill="#7cb518"/><circle cx="40" cy="44" r="10" fill="#f4a261"/><rect x="31" y="54" width="18" height="22" rx="6" fill="#e63946"/><circle cx="78" cy="40" r="10" fill="#8d5524"/><rect x="69" y="50" width="18" height="26" rx="6" fill="#457b9d"/><circle cx="100" cy="18" r="8" fill="#ffd166"/></svg>'];
+const stamp='<div class="wm"><span>Sun 7:02 PM</span><span>ClkMoment</span></div>';
+document.getElementById('hero-collage').innerHTML='<div class="grid4">'+scenes.map(s=>`<div class="ph">${s}${stamp}</div>`).join('')+pen(T[5])+'</div><div class="cap"><span>Sunday Dinner Crew · 3 of 4 showed up</span><span>Sun, Dec 6</span></div>';
+document.getElementById('mini').innerHTML=['#f7b267','#ff9a8b','#8ecae6','#1f4fd1'].map(c=>`<span style="background:${c}"></span>`).join('');
+const tm=document.getElementById('tm');let s=299;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{s=s>0?s-1:299;tm.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const cfg={"apiKey": "AIzaSyDVZUB0kh7sPAOtiC8uKeZOP4b5Tfea2dU", "authDomain": "clkmoment.firebaseapp.com", "projectId": "clkmoment", "storageBucket": "clkmoment.firebasestorage.app", "messagingSenderId": "883021931703", "appId": "1:883021931703:web:3c1cf25208e908c2bc5932"};
+const f=document.getElementById('f'),msg=document.getElementById('msg'),sb=document.getElementById('sb');
+const say=t=>{msg.textContent=t};
+let db=null;try{db=getFirestore(initializeApp(cfg))}catch(e){}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v={name:document.getElementById('nm').value.trim().slice(0,100),email:document.getElementById('em').value.trim().slice(0,200),roles:[...f.querySelectorAll('[name=role]:checked')].map(c=>c.value),phone:document.getElementById('phone').value,group:document.getElementById('grp').value,reaction:document.getElementById('th').value.trim().slice(0,2000)};
+  if(!v.name){say('Please add your name.');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){say('Please add a valid email for the invite.');return}
+  if(!v.roles.length){say('Pick at least one thing you\u2019d like to do.');return}
+  if(!db){say('Sign-up isn\u2019t available right now. Please send your answers to the person who shared this link.');return}
+  sb.disabled=true;say('Saving\u2026');
+  try{await addDoc(collection(db,'pilot_signups'),{...v,at:serverTimestamp()});f.reset();say('Thank you, you\u2019re on the list. Watch your email for the private invite.')}
+  catch(err){say('That didn\u2019t save. Please try again, or send your answers to the person who shared this link.')}
+  finally{sb.disabled=false}
+});
+</script>
+</body>
+</html>
