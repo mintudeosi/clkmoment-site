@@ -2,7 +2,7 @@
 // Set GA_ID to the property's Measurement ID ("G-..."). While it is the
 // placeholder, nothing loads and no banner shows.
 (function () {
-  var GA_ID = 'G-XXXXXXXXXX';
+  var GA_ID = 'G-C52X0M2TDZ';
   var KEY = 'clk-analytics-consent'; // 'granted' | 'denied'
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
 
