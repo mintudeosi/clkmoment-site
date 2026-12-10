@@ -119,16 +119,32 @@ textarea{min-height:96px;resize:vertical}
 footer{background:var(--deep);color:#b9aed0;font-size:14px;padding:24px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .scroll{overflow-x:auto}
-@media(max-width:900px){.steps,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.glimpse{background:var(--deep);color:#fff}
+.glimpse .lead{color:#d7cbef}
+.strip{display:flex;gap:clamp(14px,2.5vw,28px);overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 18px;margin-top:24px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 clamp(190px,22vw,230px);scroll-snap-align:start;margin:0}
+.shot .fr{border-radius:30px;background:#0b0216;padding:7px;box-shadow:0 0 0 2px #3b2a55,0 20px 40px #0008}
+.shot img{display:block;width:100%;height:auto;border-radius:24px}
+.shot figcaption{margin-top:12px;font-size:14px;color:#d7cbef;line-height:1.4}
+.shot figcaption b{display:block;font:800 18px Outfit,sans-serif;color:#fff}
+.shot figcaption i{font-style:normal;color:var(--amber);font-family:Outfit,sans-serif;font-weight:800;margin-right:6px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px}
+.sgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sgrid figure{margin:0}
+.sgrid img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 28px #1a053533;background:var(--panel)}
+.sgrid figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.sgrid figcaption b{color:var(--ink);font-family:Outfit,sans-serif;font-size:17px}
+.credit{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.sgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .top,.why,.pgrid,.statusg{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
-@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,250px)}.collage{transform:none}}
+@media(max-width:600px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,250px)}.collage{transform:none}}
 @media(prefers-reduced-motion:reduce){.cam{animation:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">Clk<b>Moment</b></a>
-  <div class="links"><a href="#how">How it works</a><a href="#why">Why</a><a href="#today">Where it stands</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="#see">See it</a><a href="#why">Why</a><a href="#today">Where it stands</a><a href="#faq">FAQ</a></div>
   <a class="btn primary" href="#pilot">Join the pilot</a>
 </div></nav>
 
@@ -173,6 +189,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section class="glimpse band" id="see"><div class="wrap">
+  <h2>How a moment plays out</h2>
+  <p class="lead">Real screens from the Android app, from the first nudge to the finished collage. (The pixel-art house is our test camera.)</p>
+  <div class="strip" role="group" aria-label="Seven app screens, scroll sideways" tabindex="0">
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_01_reminder_push.jpg" width="405" height="900" alt="Phone notification: Lunch check-in in 5 min"></div><figcaption><b><i>1</i>Reminder</b>A heads-up lands on every phone, like a calendar reminder.</figcaption></figure>
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_02_moment_started.jpg" width="405" height="900" alt="Full-screen Moment started screen with a Join Moment button"></div><figcaption><b><i>2</i>It starts</b>A full-screen alert names the group. Tap Join Moment.</figcaption></figure>
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_03_waiting_room.jpg" width="405" height="900" alt="Waiting room with a countdown and a list of who has captured"></div><figcaption><b><i>3</i>Everyone joins</b>See who has already captured while the clock runs.</figcaption></figure>
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_04_camera.jpg" width="405" height="900" alt="Camera screen showing a live grid of the group's tiles"></div><figcaption><b><i>4</i>Snap</b>Take your photo while everyone else's tiles fill in.</figcaption></figure>
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_05_reveal_polaroid.jpg" width="405" height="900" alt="Collage reveal screen in the Polaroid style with a You showed up banner"></div><figcaption><b><i>5</i>The reveal</b>The collage appears, one named tile per friend.</figcaption></figure>
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_06_collage_ready_push.jpg" width="405" height="900" alt="Phone notification: Weekend Crew collage is ready, 2 of 3 showed up"></div><figcaption><b><i>6</i>It lands</b>Everyone is pinged: who showed up, and who got memed.</figcaption></figure>
+    <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_07_feed.jpg" width="405" height="900" alt="The feed showing the group's collage"></div><figcaption><b><i>7</i>Keep it</b>It joins the group's feed, ready to share.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="collage"><div class="wrap">
+  <h2>One collage. Six looks. Any group size.</h2>
+  <p class="lead">Every friend gets a named tile, and anyone who misses it gets a roast with their name on it. Each collage is 4:5, so it posts to Instagram or WhatsApp without being cropped.</p>
+  <div class="sgrid">
+    <figure><img loading="lazy" src="img/style_midnight.jpg" width="800" height="1000" alt="Midnight collage style: four friends, one no-show tile"><figcaption><b>Midnight</b><br>Our signature look</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_meeting.jpg" width="800" height="1000" alt="Meeting Recap collage style: four friends, one no-show tile"><figcaption><b>Meeting Recap</b><br>An Outlook-style attendance sheet</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_paper.jpg" width="800" height="1000" alt="Polaroid collage style: four friends, one no-show tile"><figcaption><b>Polaroid</b><br>Instant film on a warm table</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_sunset.jpg" width="800" height="1000" alt="Sunset collage style: four friends, one no-show tile"><figcaption><b>Sunset</b><br>Warm and celebratory</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_mono.jpg" width="800" height="1000" alt="Editorial collage style: four friends, one no-show tile"><figcaption><b>Editorial</b><br>Black, white and sharp</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_ocean.jpg" width="800" height="1000" alt="Ocean collage style: four friends, one no-show tile"><figcaption><b>Ocean</b><br>Fresh and calm</figcaption></figure>
+  </div>
+  <h3 style="margin-top:40px">From two friends to eight</h3>
+  <p>The layout rearranges itself to fit your group, no-shows included.</p>
+  <div class="sgrid four">
+    <figure><img loading="lazy" src="img/size_2.jpg" width="480" height="600" alt="Collage for two of you people"><figcaption><b>Two of you</b><br>A couple or a pair of best friends</figcaption></figure>
+    <figure><img loading="lazy" src="img/size_3.jpg" width="480" height="600" alt="Collage for three people"><figcaption><b>Three</b><br>One big photo, two below</figcaption></figure>
+    <figure><img loading="lazy" src="img/size_6.jpg" width="480" height="600" alt="Collage for six people"><figcaption><b>Six</b><br>A full table, Polaroid style</figcaption></figure>
+    <figure><img loading="lazy" src="img/size_8.jpg" width="480" height="600" alt="Collage for eight people"><figcaption><b>Eight</b><br>The whole gang, with two no-shows</figcaption></figure>
+  </div>
+  <p class="credit">Sample photos: Unsplash via picsum.photos</p>
+</div></section>
+
 <section class="band" id="why" style="background:var(--panel)"><div class="wrap why">
   <div>
     <h2>Why it should exist</h2>
@@ -202,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li>Accounts with email verification and fingerprint login</li>
       <li>Groups of 2 to 8, joined with an invite code</li>
       <li>Instant or scheduled moments, recurring, with reminders and a calendar</li>
-      <li>16 collage designs and 8 penalty tiles</li>
+      <li>6 collage styles for 2 to 8 people, with a personal no-show tile for anyone who misses it</li>
       <li>A feed of your groups' collages, likes and sharing</li>
       <li>Cloud backend with push notifications across phones</li>
     </ul></div>
