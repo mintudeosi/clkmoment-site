@@ -8,9 +8,19 @@
 <meta name="description" content="ClkMoment schedules group photo moments like meetings. Everyone snaps at once, the app makes the collage, no-shows get memed. Private preview.">
 <meta property="og:title" content="ClkMoment private preview">
 <meta property="og:description" content="You wouldn't miss a Teams call. Don't miss this. Join the pilot.">
-<meta property="og:image" content="https://mintudeosi.github.io/clkmoment-site/thumb.png">
+<link rel="canonical" href="https://clkmoment.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a0535">
+<meta property="og:url" content="https://clkmoment.com/">
+<meta property="og:image" content="https://clkmoment.com/thumb.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClkMoment private preview">
+<meta name="twitter:description" content="You wouldn't miss a Teams call. Don't miss this. Join the pilot.">
+<meta name="twitter:image" content="https://clkmoment.com/thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +49,7 @@ a{color:inherit}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{font:800 22px Outfit,sans-serif;text-decoration:none;color:#fff}.logo b{color:var(--amber)}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 22px Outfit,sans-serif;text-decoration:none;color:#fff}.logo b{color:var(--amber)}.logo img{width:32px;height:32px;border-radius:8px;display:block}
 nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
 nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
 nav .btn{min-height:40px;padding:0 16px;font-size:15px}
@@ -117,7 +127,7 @@ textarea{min-height:96px;resize:vertical}
 .faq details p{margin-top:10px;color:var(--soft)}
 .end{text-align:center}.end p{margin-inline:auto}
 footer{background:var(--deep);color:#b9aed0;font-size:14px;padding:24px max(5vw,16px)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .scroll{overflow-x:auto}
 .glimpse{background:var(--deep);color:#fff}
 .glimpse .lead{color:#d7cbef}
@@ -143,7 +153,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top">Clk<b>Moment</b></a>
+  <a class="logo" href="#top"><img src="img/logo-192.png" width="32" height="32" alt=""><span>Clk<b>Moment</b></span></a>
   <div class="links"><a href="#how">How it works</a><a href="#see">See it</a><a href="#why">Why</a><a href="#today">Where it stands</a><a href="#faq">FAQ</a></div>
   <a class="btn primary" href="#pilot">Join the pilot</a>
 </div></nav>
@@ -321,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <a class="btn primary" href="#pilot">Join the pilot</a>
 </div></section>
 
-<footer><div class="wrap"><span>ClkMoment · Click @ Moment, Together</span><span>Private preview, December 2026</span></div></footer>
+<footer><div class="wrap"><span>ClkMoment · Click @ Moment, Together</span><span>Private preview, December 2026</span><span class="fl"><span>&copy; 2026 ClkMoment</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:hello@clkmoment.com">Contact</a></span></div></footer>
 
 <script>
 {
