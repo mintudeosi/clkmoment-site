@@ -22,11 +22,14 @@
   function choose(value) {
     try { localStorage.setItem(KEY, value); } catch (e) { /* private mode */ }
     hide();
+    window['ga-disable-' + GA_ID] = value !== 'granted';
     if (value === 'granted') loadGA();
   }
 
   var banner = document.getElementById('cookie-banner');
-  function hide() { if (banner) banner.hidden = true; }
+  // The banner's inline display:flex would override the hidden attribute,
+  // so hide and show it through style.display.
+  function hide() { if (banner) { banner.hidden = true; banner.style.display = 'none'; } }
   function show() {
     if (!banner) {
       banner = document.createElement('div');
@@ -46,6 +49,7 @@
       '<button type="button" data-c="granted" style="background:#f59e0b;color:#1a0535;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer">Accept</button>' +
       '</span>';
     banner.hidden = false;
+    banner.style.display = 'flex';
     banner.querySelectorAll('button[data-c]').forEach(function (b) {
       b.addEventListener('click', function () { choose(b.getAttribute('data-c')); });
     });
