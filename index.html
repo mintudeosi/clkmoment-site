@@ -139,7 +139,7 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><img src="img/logo-192.png" width="32" height="32" alt=""><span>Clk<b>Moment</b></span></a>
+  <a class="logo" href="/"><img src="img/logo-192.png" width="32" height="32" alt=""><span>Clk<b>Moment</b></span></a>
   <div class="links"><a href="#how">How it works</a><a href="#see">See it</a><a href="#why">Why</a><a href="#today">Where it stands</a><a href="#faq">FAQ</a></div>
   <a class="btn primary" href="#pilot">Join the waitlist</a>
 </div></nav>
@@ -365,6 +365,10 @@ f.addEventListener('submit',async e=>{
 });
 </script>
 <div id="cookie-banner" hidden></div>
+<script>
+// Logo: on the home page, scroll to the top and keep the address clean (no #top), so the URL is easy to share.
+document.querySelector('nav a.logo').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','/');window.scrollTo({top:0,behavior:'smooth'});});
+</script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
