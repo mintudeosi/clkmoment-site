@@ -151,7 +151,7 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
       <p class="lead">Your group schedules a moment like a meeting. When it starts, everyone snaps a photo wherever they are, and ClkMoment turns them into one collage.</p>
       <p class="joke">You wouldn't miss a Teams call. Don't miss this.</p>
       <div class="acts"><a class="btn primary" href="#pilot">Join the waitlist</a><a class="btn ghost" href="#how">See how it works</a></div>
-      <p class="fine" style="margin-top:14px;color:#b9aed0">Android beta first. iPhone TestFlight is in preparation.</p>
+      <p class="fine" style="margin-top:14px;color:#b9aed0">Invite-only beta on Android and iPhone.</p>
     </div>
     <figure class="shot-c">
       <img src="img/hero-collage.jpg" width="900" height="1125" alt="A ClkMoment collage: Priya on a lake, Marco in a busy street, Aisha by the sea, and a No-Show tile for Jonas">
@@ -172,15 +172,17 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
 </div></section>
 
 <section class="band" id="collage"><div class="wrap">
-  <h2>One collage. Six looks. Any group size.</h2>
+  <h2>One collage. Eight looks. Any group size.</h2>
   <p class="lead">Every friend gets a named tile, and anyone who misses it gets a roast with their name on it. Each collage is 4:5, so it posts to Instagram or WhatsApp without being cropped.</p>
-  <div class="sgrid">
+  <div class="sgrid four">
     <figure><img loading="lazy" src="img/style_midnight.jpg" width="800" height="1000" alt="Midnight collage style: four friends, one no-show tile"><figcaption><b>Midnight</b><br>Our signature look</figcaption></figure>
     <figure><img loading="lazy" src="img/style_meeting.jpg" width="800" height="1000" alt="Meeting Recap collage style: four friends, one no-show tile"><figcaption><b>Meeting Recap</b><br>An Outlook-style attendance sheet</figcaption></figure>
     <figure><img loading="lazy" src="img/style_paper.jpg" width="800" height="1000" alt="Polaroid collage style: four friends, one no-show tile"><figcaption><b>Polaroid</b><br>Instant film on a warm table</figcaption></figure>
     <figure><img loading="lazy" src="img/style_sunset.jpg" width="800" height="1000" alt="Sunset collage style: four friends, one no-show tile"><figcaption><b>Sunset</b><br>Warm and celebratory</figcaption></figure>
     <figure><img loading="lazy" src="img/style_mono.jpg" width="800" height="1000" alt="Editorial collage style: four friends, one no-show tile"><figcaption><b>Editorial</b><br>Black, white and sharp</figcaption></figure>
     <figure><img loading="lazy" src="img/style_ocean.jpg" width="800" height="1000" alt="Ocean collage style: four friends, one no-show tile"><figcaption><b>Ocean</b><br>Fresh and calm</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_festive.jpg" width="800" height="1000" alt="Festive collage style for Christmas: three family members, one gentle missed-you tile"><figcaption><b>Festive</b><br>For the holidays</figcaption></figure>
+    <figure><img loading="lazy" src="img/style_newyear.jpg" width="800" height="1000" alt="Midnight Gold collage style for New Year's Eve: three family members, one gentle missed-you tile"><figcaption><b>Midnight Gold</b><br>Ring in the new year</figcaption></figure>
   </div>
   <h3 style="margin-top:40px">From two friends to eight</h3>
   <p>The layout rearranges itself to fit your group, no-shows included.</p>
@@ -195,7 +197,7 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
 
 <section class="glimpse band" id="see"><div class="wrap">
   <h2>How a moment plays out</h2>
-  <p class="lead">Screens from the Android beta app, from the first nudge to the finished collage. The pixel-art house is just the test camera on our emulators; real phones show your real photo.</p>
+  <p class="lead">Screens from the beta app (Android shown; the iPhone app works the same way), from the first nudge to the finished collage. The pixel-art house is just the test camera on our emulators; real phones show your real photo.</p>
   <div class="strip" role="group" aria-label="Seven app screens, scroll sideways" tabindex="0">
     <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_01_reminder_push.jpg" width="405" height="900" alt="Phone notification: Lunch check-in in 5 min"></div><figcaption><b><i>1</i>Reminder</b>A heads-up lands on every phone, like a calendar reminder.</figcaption></figure>
     <figure class="shot"><div class="fr"><img loading="lazy" src="img/app_02_moment_started.jpg" width="405" height="900" alt="Full-screen Moment started screen with a Join Moment button"></div><figcaption><b><i>2</i>It starts</b>A full-screen alert names the group. Tap Join Moment.</figcaption></figure>
@@ -231,26 +233,33 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
 
 <section class="band"><div class="wrap">
   <h2>The penalty tiles</h2>
-  <p class="lead">Miss the moment and one of these takes your place in the collage. They're all named after meeting excuses. For family occasions, a gentler "we missed you" version is on the way.</p>
+  <p class="lead">Miss the moment and a tile with your name takes your place in the collage. Whoever schedules the moment picks the tone.</p>
+  <h3 style="margin-top:28px">Playful, for friends</h3>
+  <p>Named after meeting excuses.</p>
   <div class="tiles" id="tiles"></div>
+  <h3 style="margin-top:36px">Gentle, for family occasions</h3>
+  <p>Christmas, birthdays and graduations default to these.</p>
+  <div class="tiles" id="gentle"></div>
 </div></section>
 
 <section class="band" id="today" style="background:var(--panel)"><div class="wrap">
   <h2>Where it stands today</h2>
-  <p class="lead">This isn't a slide deck: there's a working app. <b>Android beta first. iPhone TestFlight is in preparation. Join the waitlist for either.</b></p>
+  <p class="lead">This isn't a slide deck: there's a working app. <b>It's in an invite-only beta on Android (Google Play testing) and iPhone (Apple TestFlight). Join the waitlist for either.</b></p>
   <div class="statusg">
-    <div class="box"><h3>Working now (Android beta)</h3><ul>
-      <li>Accounts with email verification and fingerprint login</li>
+    <div class="box"><h3>Working now (Android and iPhone beta)</h3><ul>
+      <li>Accounts with email verification and fingerprint or Face ID login</li>
       <li>Groups of 2 to 8, joined with an invite code</li>
       <li>Instant or scheduled moments, recurring, with reminders and a calendar</li>
-      <li>6 collage styles for 2 to 8 people, with a personal no-show tile for anyone who misses it</li>
+      <li>8 collage styles for 2 to 8 people, including Festive and Midnight Gold for the holidays</li>
+      <li>Occasions (Christmas, New Year's Eve, birthdays, graduations) and a playful or gentle tile for anyone who misses it</li>
+      <li>Collages are built automatically when the window closes, even if nobody has the app open</li>
       <li>A feed of your groups' collages, likes and sharing</li>
       <li>Cloud backend with push notifications across phones</li>
     </ul></div>
     <div class="box"><h3>Not yet</h3><ul>
-      <li>iPhone: TestFlight beta is in preparation</li>
-      <li>Public store listings: the Android beta is invite-only for now</li>
-      <li>Occasion moments (Christmas, New Year, birthdays) with festive collage styles: in progress</li>
+      <li>Public store listings: both betas are invite-only for now</li>
+      <li>Snooze and full-screen reminders, calendar invites and RSVPs</li>
+      <li>Guests joining a moment from a link, without installing the app</li>
       <li>Home-screen widget, weekly recaps and streaks</li>
       <li>A business model: that's one of the things we'll decide together</li>
     </ul></div>
@@ -260,7 +269,7 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
 <section class="pilot band" id="pilot"><div class="wrap pgrid">
   <div>
     <h2>Try one moment with your group.</h2>
-    <p class="lead">Join the waitlist and we'll invite you to the beta. Android first; iPhone TestFlight is in preparation. Tell us which you use and we'll write when your platform is ready.</p>
+    <p class="lead">Join the waitlist and we'll invite you to the beta on Android or iPhone. Tell us which phones your group uses.</p>
     <div class="facts">
       <b>1 moment</b><span>is all it takes to see if your group likes it</span>
       <b>Free</b><span>during the beta</span>
@@ -290,6 +299,7 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
         <label for="grp">My group would be<select id="grp"><option value="">Choose</option><option>Friends</option><option>Family</option><option>Couple</option><option>Work team</option><option>Sports or club</option><option>Event</option><option>Not sure yet</option></select></label>
         <label for="th">Comments<textarea id="th" placeholder="What excites you, what would stop you using it, what you'd change"></textarea></label>
       </fieldset>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="hp">Leave this field empty<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn primary" type="submit" id="sb">Join the waitlist</button>
       <div id="msg" role="status"></div>
       <p class="fine">By joining you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. Need help? See <a href="/support">Support</a>. Only the ClkMoment team can read your answers; your email is used for beta invites and updates, nothing else.</p>
@@ -302,12 +312,12 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
   <details><summary>Can I get the app now?</summary><p>The app is in an invite-only beta. Join the waitlist above and we'll send you an invite as spots open.</p></details>
   <details><summary>Do we need to be in the same place?</summary><p>No, that's the point. Everyone snaps wherever they are during the same window, and the collage brings the group together.</p></details>
   <details><summary>What if I'm busy when a moment starts?</summary><p>You get a window of 1, 5 or 10 minutes, set by whoever schedules it. Miss it and a penalty tile stands in for you, which is half the fun.</p></details>
-  <details><summary>Which phones work?</summary><p>Android beta first. iPhone TestFlight is in preparation. Join the waitlist for either and tell us which phones your group uses.</p></details>
-  <details><summary>How do I install it?</summary><p>After you join the waitlist, we'll email you an invite for your platform (a private Android install link now; TestFlight for iPhone when it's ready).</p></details>
-  <details><summary>Who can see my photos?</summary><p>Collages show up only in your group's feed in the app. Photos are stored on Google's Firebase cloud. You can share a collage outside the app if you choose to.</p></details>
+  <details><summary>Which phones work?</summary><p>Both. Android and iPhone users can be in the same group and share one collage.</p></details>
+  <details><summary>How do I install it?</summary><p>After you join the waitlist, we'll email you an invite. On Android it's a Google Play testing link: open it, accept, then install ClkMoment from Google Play. On iPhone it's an Apple TestFlight invite: install TestFlight from the App Store, then open the invite to install ClkMoment.</p></details>
+  <details><summary>Who can see my photos?</summary><p>Only the members of your group. Photos and collages are stored on Google's Firebase cloud, and our security rules let only group members open them. You can share a collage outside the app if you choose to, and you can delete your account at any time.</p></details>
   <details><summary>Does it cost anything?</summary><p>No. The beta is free. How it might make money later (premium features, event packs, team plans) is an open question we want your views on.</p></details>
   <details><summary>How is this different from BeReal, Locket or Instagram?</summary><p>Those share photos one person at a time. ClkMoment is about the group: a scheduled moment, everyone at once, one collage, and a visible cost to not showing up.</p></details>
-  <details><summary>I'd like to help build it. What's needed?</summary><p>Design and user experience, marketing and growth, an iPhone version, and partnerships with event planners and teams. Tick "help build it" in the form and say what you'd enjoy.</p></details>
+  <details><summary>I'd like to help build it. What's needed?</summary><p>Design and user experience, marketing and growth, testing on real phones, and partnerships with event planners and teams. Tick "help build it" in the form and say what you'd enjoy.</p></details>
 </div></section>
 
 <section class="band end" style="background:var(--panel)"><div class="wrap">
@@ -320,9 +330,11 @@ footer a{color:#d7cbef}footer .fl{display:flex;gap:16px;flex-wrap:wrap}footer .w
 
 <script>
 {
-const T=[["Snoozed!","Declined this moment","#2b2d7c"],["No-Show!","Missed the invite","#f26b1d"],["Time's Up!","Meeting ended without you","#c8102e"],["Ghost Mode","Left on read","#0f8b8d"],["Oops!","Forgot to click?","#0c9a5b"],["In Another Meeting","Meeting? Really?!","#1f4fd1"],["Calendar Fail","Should have set a reminder","#b0157c"],["Running Late!","Story of your life","#d49a00"]];
+const T=[["Snoozed","Jonas hit snooze on this one","#2b2d7c"],["No-Show","Jonas ghosted the moment","#f26b1d"],["Time's Up","The moment ended without Jonas","#c8102e"],["Declined","Jonas declined the invite","#0f8b8d"],["Oops","Jonas forgot to click","#0c9a5b"],["In Another Meeting","Jonas had a \u201cconflict\u201d","#1f4fd1"],["Calendar Fail","Jonas should have set a reminder","#b0157c"],["Running Late","Jonas is still on the way","#d49a00"]];
+const G=[["Missed You","We missed you, Jonas","#8e1b2e"],["Seat Saved","Jonas, we saved you a seat","#1b5e3f"],["Wish You Were Here","Next one is yours, Jonas","#3b3360"],["In Our Hearts","Jonas was with us in spirit","#5c0f1e"]];
 const pen=(t,big,x='')=>`<div class="ph pen" style="background:${t[2]};${x}"><div class="bn"><span>MISSED MOMENT</span><span>ClkMoment</span></div><div class="tx"><b style="${big?'font-size:clamp(18px,2.2vw,26px)':''}">${t[0].toUpperCase()}</b><span>${t[1]}</span></div></div>`;
 document.getElementById('tiles').innerHTML=T.map(t=>`<div class="tile">${pen(t,true,'height:100%;border-radius:14px')}</div>`).join('');
+document.getElementById('gentle').innerHTML=G.map(t=>`<div class="tile">${pen(t,true,'height:100%;border-radius:14px')}</div>`).join('');
 document.getElementById('mini').innerHTML=['#f7b267','#ff9a8b','#8ecae6','#1f4fd1'].map(c=>`<span style="background:${c}"></span>`).join('');
 }
 </script>
@@ -336,6 +348,8 @@ let db=null;try{db=getFirestore(initializeApp(cfg))}catch(e){}
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const val=id=>document.getElementById(id).value.trim();
+  // Honeypot: people never see this field; bots that fill it get a fake success and nothing is saved.
+  if(val('hp')){f.reset();say('Thank you, you\u2019re on the list. Watch your email for your beta invite.');return}
   const email=val('em').slice(0,200);
   const pl=f.querySelector('[name=platform]:checked');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('Please add a valid email.');return}
