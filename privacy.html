@@ -28,7 +28,7 @@
 <nav><div class="wrap"><a class="logo" href="/"><img src="/img/logo-192.png" width="32" height="32" alt=""><span>Clk<b>Moment</b></span></a><a class="back" href="/">Home</a></div></nav>
 <main><div class="wrap">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 10 December 2026</p>
+<p class="updated">Last updated: 11 December 2026</p>
 <p>ClkMoment is an app where a group schedules a photo "moment", everyone takes a photo at the same time, and the app builds one collage. This page explains what we collect, why, and the choices you have. Questions? Email <a href="mailto:hello@clkmoment.com">hello@clkmoment.com</a>.</p>
 
 <h2>What we collect</h2>
@@ -37,6 +37,9 @@
 <li><b>Groups:</b> group names, who is in each group, and join codes.</li>
 <li><b>Moments:</b> the photos you take during a moment, the collages built from them, moment titles and times, and likes and comments.</li>
 <li><b>Device:</b> a push-notification token so we can send reminders, and your time zone offset so moment times show correctly.</li>
+<li><b>Crash reports:</b> if the app crashes, Firebase Crashlytics records technical details (what failed, app version, phone model and operating system) together with your account's random ID, so we can fix it. No photos, names or email addresses are included.</li>
+<li><b>Feedback you send:</b> when you use "Send feedback" or "Report a problem" in the app, we store your message, your account ID and email, the app version, phone model and operating system, and the moment it relates to, if any.</li>
+<li><b>Waitlist and beta emails:</b> if you joined from this website, we record which beta emails we've sent you and whether you've installed the app (matched by email), so we don't email you about steps you've already done.</li>
 <li><b>Biometric sign-in:</b> fingerprint or Face ID sign-in is handled by your phone's operating system. The app only keeps an on-device setting. Biometric data never leaves your device.</li>
 </ul>
 
@@ -46,13 +49,15 @@
 <h2>What we don't do</h2>
 <ul>
 <li>No ads.</li>
-<li>No third-party analytics or tracking SDKs in the app.</li>
+<li>No advertising, analytics or tracking SDKs in the app. The only diagnostics are crash reports (see above).</li>
 <li>We don't sell or rent your personal data.</li>
 </ul>
 
 <h2>Service providers</h2>
 <ul>
-<li><b>Google Firebase</b> (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions and Cloud Messaging) runs the app and stores its data.</li>
+<li><b>Google Firebase</b> (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Messaging and Crashlytics) runs the app, stores its data and reports crashes.</li>
+<li><b>Resend</b> sends our waitlist and beta emails.</li>
+<li><b>GitHub</b> holds our private bug tracker. Bug reports are copied there without your name, email or photos.</li>
 <li><b>Apple Push Notification service</b> and Google's <b>Firebase Cloud Messaging</b> deliver notifications to your phone.</li>
 <li><b>GitHub Pages</b> hosts this website.</li>
 </ul>
